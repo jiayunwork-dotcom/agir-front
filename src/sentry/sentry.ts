@@ -10,7 +10,7 @@ export function createSentry(app: App, router: Router) {
     tracesSampleRate: import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE || 0.0,
     replaysSessionSampleRate: import.meta.env.VITE_SENTRY_REPLAYS_SESSION_SAMPLE_RATE || 0.0,
     replaysOnErrorSampleRate: import.meta.env.VITE_SENTRY_REPLAYS_ON_ERROR_SAMPLE_RATE || 0.0,
-    release: __APP_VERSION__ || '0.0.0',
+    release: __SENTRY_RELEASE__,
     environment: import.meta.env.VITE_ENV || 'local',
     beforeSend(event) {
       if (import.meta.env.VITE_ENV === 'local') {

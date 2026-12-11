@@ -60,7 +60,10 @@ app.use(VueMatomo, {
   heartBeatTimerInterval: 15,
 });
 
-if (import.meta.env.VITE_ENV === 'production') {
+// Sentry est initialisé dès qu'un DSN est configuré, quel que soit
+// l'environnement. Les évènements émis en environnement `local` restent
+// ignorés dans `beforeSend`.
+if (import.meta.env.VITE_SENTRY_DSN) {
   createSentry(app, router);
 }
 
